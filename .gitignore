@@ -1,0 +1,31 @@
+# Python environments
+.venv/
+venv/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# macOS
+.DS_Store
+
+# IDE configuration
+.vscode/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+
+# Raw inference logs
+*.log
+logs/
+
+# Private research material
+private/
+raw/
+
+# Model weights
+*.safetensors
+*.gguf

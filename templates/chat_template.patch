@@ -1,6 +1,16 @@
---- original_chat_template.jinja
-+++ experimental_chat_template.jinja
-@@ -97,7 +97,7 @@
+--- original_chat_template.jinja	2026-12-11 15:22:57
++++ experimental_chat_template.jinja	2026-12-12 02:40:00
+@@ -1,3 +1,9 @@
++{#- Modified for independent prompt cache research.
++Upstream: Qwen/Qwen3.5-9B via MLX Community.
++License: Apache-2.0.
++Modification: preserve historical thinking blocks when
++thinking is explicitly disabled. See ATTRIBUTION.md.
++-#}
+ {%- set image_count = namespace(value=0) %}
+ {%- set video_count = namespace(value=0) %}
+ {%- macro render_content(content, do_vision_count, is_system_content=false) %}
+@@ -97,7 +103,7 @@
              {%- endif %}
          {%- endif %}
          {%- set reasoning_content = reasoning_content|trim %}
@@ -9,7 +19,7 @@
              {{- '<|im_start|>' + message.role + '\n<think>\n' + reasoning_content + '\n</think>\n\n' + content }}
          {%- else %}
              {{- '<|im_start|>' + message.role + '\n' + content }}
-@@ -151,4 +151,4 @@
+@@ -151,4 +157,4 @@
      {%- else %}
          {{- '<think>\n' }}
      {%- endif %}

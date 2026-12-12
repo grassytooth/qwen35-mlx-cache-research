@@ -1,0 +1,38 @@
+Experiment: Offline token-prefix consistency
+Reproduced on: 2026-12-12
+Model: mlx-community/Qwen3.5-9B-MLX-4bit
+Revision: 938d8919941c6e7efd3c7150eff7fe9d12afa631
+Thinking: Disabled
+
+--- original_chat_template.jinja ---
+Original tokens: 35
+Extended tokens: 118
+Common prefix:   31
+Prefix match:    88.57%
+First divergence: token index 31
+
+Original divergent tokens:
+248068 '<think>'
+271 '\n\n'
+248069 '</think>'
+271 '\n\n'
+
+Extended divergent tokens:
+3026 'OS'
+19099 'PF'
+318 ' ('
+4841 'Open'
+10382 ' Short'
+467 'est'
+7683 ' Path'
+5339 ' First'
+
+--- experimental_chat_template.jinja ---
+Original tokens: 35
+Extended tokens: 122
+Common prefix:   35
+Prefix match:    100.00%
+
+Conclusion:
+The experimental template preserves complete token-prefix
+consistency for the tested conversational sequence.

@@ -4,6 +4,7 @@ from pathlib import Path
 from transformers import AutoTokenizer
 
 MODEL = "mlx-community/Qwen3.5-9B-MLX-4bit"
+REVISION = "938d8919941c6e7efd3c7150eff7fe9d12afa631"
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATES = ROOT / "templates"
 
@@ -65,7 +66,10 @@ def common_prefix(first, second):
 
 
 def main():
-    tokenizer = AutoTokenizer.from_pretrained(MODEL)
+    tokenizer = AutoTokenizer.from_pretrained(
+        MODEL,
+        revision=REVISION,
+    )
 
     for filename in (
         "original_chat_template.jinja",

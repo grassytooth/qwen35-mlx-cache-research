@@ -36,6 +36,7 @@ These results represent reductions in prefill workload and processing duration, 
 | MLX-LM | 0.32.0 |
 | Python | 3.14.6 |
 | OpenClaw | 2026.9.7 |
+| Model revision | `938d8919941c6e7efd3c7150eff7fe9d12afa631` |
 | Thinking | Disabled |
 | Prefill step size | 1024 |
 | Configured prompt cache budget | 256 MiB |
@@ -84,6 +85,49 @@ tests/      Reproducible experimental scripts
 results/    Sanitized experimental measurements
 ```
 
+## Reproducing the Offline Experiment
+
+Create an isolated Python environment and install the verified
+tokenizer dependencies:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+Verify template integrity:
+
+```bash
+(cd templates && shasum -a 256 -c SHA256SUMS)
+```
+
+Run the token-prefix comparison:
+
+```bash
+python tests/test_prefix_consistency.py
+```
+
+Expected results:
+
+| Template | Token-prefix consistency |
+|---|---:|
+| Original | 88.57% |
+| Experimental | 100.00% |
+
+The test uses a pinned Hugging Face tokenizer revision.
+Model weights, PyTorch, and an active inference server are
+not required.
+
+## Research Documentation
+
+- [Detailed research and experimental measurements](docs/RESEARCH.md)
+- [Research and reproduction environment](docs/ENVIRONMENT.md)
+- [Reproduced token-prefix results](results/token_prefix_consistency.txt)
+- [Upstream attribution and artifact verification](ATTRIBUTION.md)
+
+Raw inference logs are not distributed with this repository.
+
 ## Scope and Limitations
 
 - Results are specific to the tested model and software environment.
@@ -91,13 +135,18 @@ results/    Sanitized experimental measurements
 - Tool-calling compatibility was validated for a limited set of workflows.
 - Broader model behavior and long-context performance require additional testing.
 - Cache retention and eviction may affect reproducibility.
+- The modification may also preserve nonempty historical reasoning blocks.
+- Experiments were limited to small workloads without statistical replication.
+- Attribution of the final OpenClaw inference request remains inferred from request timing.
 - The modification is experimental and is not an official upstream model update.
 
 ## Attribution
 
 This research represents an independent investigation and experimental validation of chat template behavior within the Qwen and MLX inference ecosystem.
 
-Upstream references, related community findings, and licensing information will be documented before public release.
+Upstream sources, template provenance, and modification history are documented in [ATTRIBUTION.md](ATTRIBUTION.md).
+
+This repository is distributed under the [Apache License 2.0](LICENSE).
 
 ## Research Status
 
@@ -105,14 +154,15 @@ Upstream references, related community findings, and licensing information will 
 - [x] Controlled conversational A/B testing
 - [x] Controlled tool-calling A/B testing
 - [x] OpenClaw integration testing
-- [ ] Public reproduction scripts
-- [ ] Upstream revision verification
+- [x] Offline token-prefix reproduction script
+- [ ] Automated API and OpenClaw reproduction scripts
+- [x] Upstream revision verification
 - [ ] Broader compatibility testing
 
 ## Research Record
 
 Created on: 2026-12-11
 
-Updated on: 2026-12-11
+Updated on: 2026-12-12
 
 Status: Experimental — independent research

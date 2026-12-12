@@ -1,3 +1,9 @@
+{#- Modified for independent prompt cache research.
+Upstream: Qwen/Qwen3.5-9B via MLX Community.
+License: Apache-2.0.
+Modification: preserve historical thinking blocks when
+thinking is explicitly disabled. See ATTRIBUTION.md.
+-#}
 {%- set image_count = namespace(value=0) %}
 {%- set video_count = namespace(value=0) %}
 {%- macro render_content(content, do_vision_count, is_system_content=false) %}
